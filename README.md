@@ -1,0 +1,149 @@
+# Awesome Rattle
+
+A curated list of sources, papers, tools and community projects for [Rattle](https://github.com/anthropics/rattle), the Rust-like, dependently typed language that Anthropic released on 17 December 2026, and for AnTT, the proof assistant it is built on.
+
+**Unofficial.** This list is not affiliated with, sponsored by or endorsed by Anthropic. Rattle is a research preview: upstream says it is not maintained, not accepting contributions and not security audited, and asks that it not be used for production.
+
+Every entry was opened before it was listed, and each line says what the linked page contains, not what it plans to contain. Entries were last checked on 18 December 2026. See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules.
+
+## Contents
+
+- [Official sources](#official-sources)
+- [What to read first](#what-to-read-first)
+- [Papers that upstream builds on](#papers-that-upstream-builds-on)
+- [Guides and explanations](#guides-and-explanations)
+- [Tools](#tools)
+- [Community projects](#community-projects)
+- [Discussion](#discussion)
+
+## Official sources
+
+Everything official is in one repository, published as a single commit. There is no website, package registry or binary release.
+
+- [anthropics/rattle](https://github.com/anthropics/rattle) - The repository: the language, the proof assistant and the x86 model. Apache-2.0.
+- [`rattle/`](https://github.com/anthropics/rattle/tree/main/rattle) - The compiler (written in Rattle), the program logic, the standard library, tests and examples.
+- [`antt/`](https://github.com/anthropics/rattle/tree/main/antt) - AnTT, a proof assistant for predicative Cartesian cubical type theory, written in Rust, with a translation of Mathlib.
+- [`x86-model/`](https://github.com/anthropics/rattle/tree/main/x86-model) - A formal model of x86 processors and Linux processes, in Lean and in AnTT, with a runner and example workloads.
+- [`skills/`](https://github.com/anthropics/rattle/tree/main/skills) - Two Agent Skills that teach a model to write Rattle and AnTT.
+- [Security considerations](https://github.com/anthropics/rattle#security-considerations) - Upstream's own summary of why not to rely on it yet.
+- [Issues](https://github.com/anthropics/rattle/issues) - Open, but upstream states that the project is not maintained.
+
+## What to read first
+
+Upstream's documentation is good and spread over many READMEs. This order works for someone who knows Rust and has seen a proof assistant.
+
+1. [Top-level README](https://github.com/anthropics/rattle/blob/main/README.md) - Goals, the list of demos, open questions, acknowledgments.
+2. [Threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) - One page: what a verified build guarantees, what is trusted, known holes. Read it before any headline. The [details](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL_DETAILS.md) are the long form.
+3. [A guide to Rattle](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md) - Crate layout, contracts, proofs, how the language differs from Rust, what is missing.
+4. [The small programs](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/README.md) - About sixty verified programs with a table of what each shows, and a section on what their claims do not say.
+5. [The Rust dialect](https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md) - How ordinary Rust code is accepted, and where the dialect is not Rust.
+6. [AnTT primer](https://github.com/anthropics/rattle/blob/main/antt/docs/primer.md) - How to read and write proofs. Written for an agent, usable by a person.
+7. [Rattle reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md) - The rules in full.
+8. [Proofs by hand](https://github.com/anthropics/rattle/blob/main/rattle/docs/BY_HAND.md) - Separation-logic proofs for unsafe code.
+
+Then, by interest:
+
+- [The program logic](https://github.com/anthropics/rattle/blob/main/rattle/logic/README.md) - MIR semantics and the logic's main ideas.
+- [What the compiler proves](https://github.com/anthropics/rattle/blob/main/rattle/compiler/backend/refinement/README.md) - The backend's theorem and its assumptions.
+- [The backend](https://github.com/anthropics/rattle/blob/main/rattle/compiler/backend/README.md) - Two presets, a baseline generator, one ABI and linker.
+- [Bootstrapping](https://github.com/anthropics/rattle/blob/main/rattle/bootstrap/README.md) - The six stages from Cargo to a self-built compiler, and [rechecking the backend with AnTT alone](https://github.com/anthropics/rattle/blob/main/rattle/bootstrap/recheck/README.md).
+- [AnTT overview](https://github.com/anthropics/rattle/blob/main/antt/docs/overview.md) - The long form of AnTT's README: the theory, what a verdict rests on, how it has been attacked.
+- [Mathlib in AnTT](https://github.com/anthropics/rattle/blob/main/antt/mathlib/README.md) and [what its translation trusts](https://github.com/anthropics/rattle/blob/main/antt/mathlib/TRUST.md).
+- [The x86 model](https://github.com/anthropics/rattle/blob/main/x86-model/README.md), with the claims about [the processor](https://github.com/anthropics/rattle/blob/main/x86-model/x86/docs/CLAIM.md) and [Linux](https://github.com/anthropics/rattle/blob/main/x86-model/x86-user/docs/CLAIM.md), and [what the example runs show](https://github.com/anthropics/rattle/blob/main/x86-model/x86-examples/README.md).
+- Larger examples: [a verified compiler](https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md), [zlib](https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md), [a ray tracer](https://github.com/anthropics/rattle/blob/main/rattle/examples/ray_tracer/README.md).
+
+## Papers that upstream builds on
+
+These are the works named in the acknowledgments of [upstream's README](https://github.com/anthropics/rattle/blob/main/README.md#acknowledgments), grouped as there. The fuller, per-folder lists are [RELATED_WORK.md](https://github.com/anthropics/rattle/blob/main/rattle/RELATED_WORK.md) for Rattle and [sources.md](https://github.com/anthropics/rattle/blob/main/antt/docs/sources.md) for AnTT. Links go to the publisher's DOI.
+
+### Program logic
+
+- [Iris from the ground up](https://doi.org/10.1017/S0956796818000151) - Jung et al., JFP 2018. The separation-logic framework underneath RustBelt.
+- [RustBelt: securing the foundations of the Rust programming language](https://doi.org/10.1145/3158154) - Jung et al., POPL 2018.
+- [RustBelt meets relaxed memory](https://doi.org/10.1145/3371102) - Dang et al., POPL 2020.
+- [RustHornBelt](https://doi.org/10.1145/3519939.3523704) - Matsushita et al., PLDI 2022. Functional verification of Rust with unsafe code.
+- [RefinedRust](https://doi.org/10.1145/3656422) - Gäher et al., PLDI 2024. Upstream also cites its follow-up (Gäher et al., OOPSLA 2026).
+- [Nola: later-free ghost state for verifying termination in Iris](https://doi.org/10.1145/3729250) - Matsushita et al., PLDI 2025.
+
+### Semantics
+
+- [MiniRust](https://github.com/minirust/minirust) - A specification of Rust's operational semantics, written as code.
+- [Miri: practical undefined behavior detection for Rust](https://doi.org/10.1145/3776690) - Jung et al., POPL 2026.
+- [Interaction trees](https://doi.org/10.1145/3371119) - Xia et al., POPL 2020.
+- [Choice trees](https://doi.org/10.1145/3571254) - Chappe et al., POPL 2023.
+- [VIP: verifying real-world C idioms with integer-pointer casts](https://doi.org/10.1145/3498681) - Lepigre et al., POPL 2022.
+
+### Termination and deadlock freedom
+
+- [Deadlock-free channels and locks](https://doi.org/10.1007/978-3-642-11957-6_22) - Leino et al., ESOP 2010.
+- [Modular termination verification](https://doi.org/10.4230/LIPIcs.ECOOP.2015.664) - Jacobs et al., ECOOP 2015.
+- [Ghost signals: verifying termination of busy waiting](https://doi.org/10.1007/978-3-030-81688-9_2) - Reinhard et al., CAV 2021.
+
+### Verified compilation
+
+- [Formal verification of a realistic compiler](https://doi.org/10.1145/1538788.1538814) - Leroy, CACM 2009. CompCert.
+- Concurrent CompCert - Cuellar et al., Princeton technical report, 2020.
+- [Sequential reasoning for optimizing compilers under weak memory concurrency](https://doi.org/10.1145/3519939.3523718) - Cho et al., PLDI 2022.
+- [Mimalloc: free list sharding in action](https://doi.org/10.1007/978-3-030-34175-6_13) - Leijen et al., APLAS 2019. The allocator design.
+
+### Type theory
+
+- [Syntax and models of Cartesian cubical type theory](https://doi.org/10.1017/S0960129521000347) - Angiuli et al., MSCS 2021. The theory AnTT implements.
+- [Higher inductive types in cubical computational type theory](https://doi.org/10.1145/3290314) - Cavallo and Harper, POPL 2019.
+- [Controlling unfolding in type theory](https://doi.org/10.1017/S0960129525100327) - Gratzer et al., MSCS 2025. Cited by AnTT's README for its unfolding discipline.
+- [cooltt](https://github.com/RedPRL/cooltt) - One of the implementations AnTT draws on.
+- [Aeneas](https://github.com/AeneasVerif/aeneas) - Used to verify AnTT's slow kernel, per AnTT's README.
+
+### Processor and memory models
+
+- [Stratified synthesis: automatically learning the x86-64 instruction set](https://doi.org/10.1145/2908080.2908121) - Heule et al., PLDI 2016.
+- [x86-TSO: a rigorous and usable programmer's model for x86 multiprocessors](https://doi.org/10.1145/1785414.1785443) - Sewell et al., CACM 2010.
+
+### Language design
+
+- [Pinned places](https://without.boats/blog/pinned-places/) - withoutboats, 2024. The source of Rattle's design for pinning.
+
+## Guides and explanations
+
+- [Rattle by example](https://mikamika06.github.io/rattle-by-example/) - Unofficial. A map of the release with measured sizes, a comparison for Rust programmers, and nineteen of upstream's test programs with their contracts explained. All code is quoted from upstream; nothing on the site was compiled. [Source](https://github.com/mikamika06/rattle-by-example).
+- [rattlings](https://github.com/fkodom/rattlings) - A Rustlings-style course. It has a setup guide and an outline of about 75 planned exercises; its README says no chapter is written yet.
+
+## Tools
+
+All unofficial. None of these is affiliated with Anthropic. The status is what each project's own pages showed when last checked.
+
+- [rattleup](https://github.com/mikamika06/rattleup) - Packaging scripts, an installer and a Docker image definition for a prebuilt compiler. **No release has been published**: the [releases page](https://github.com/mikamika06/rattleup/releases) is empty, so the installer has nothing to download yet.
+- [rattle-playground](https://github.com/mikamika06/rattle-playground) - A browser playground. **In development**: the repository has a short README and no public instance.
+- [rattle-bench](https://github.com/CS21B043/rattle-bench) - Planned benchmarks against C, Rust, Java and Python. Contains a script that pins the upstream commit and runs the bootstrap; its README says no results have been published.
+
+Upstream itself ships [editor grammars for AnTT](https://github.com/anthropics/rattle/tree/main/antt/editors) and a language server (`antt lsp`).
+
+## Community projects
+
+Repositories created since the release that contain Rattle or AnTT code. Most say plainly how far they got, and the lines below repeat that.
+
+### Proofs checked with AnTT
+
+- [proven-fizzbuzz](https://github.com/g-br-l/proven-fizzbuzz) - FizzBuzz without division. The algorithm's proof is checked by AnTT and rechecked by the second kernel; the Rattle program is written but, per its README, not compiled.
+- [svm-antt](https://github.com/aeyakovenko/svm-antt) - An experimental, unaudited AnTT model of parts of the Solana runtime, ported from the author's Lean development.
+- [percolator-rattle](https://github.com/aeyakovenko/percolator-rattle) - An experimental, unaudited AnTT port of a slice of a perpetuals protocol's specifications, built on svm-antt.
+- [rattle-tckn-iban](https://github.com/berkayvuran/rattle-tckn-iban) - Validators for Turkish ID numbers and IBANs with specs, contracts and lemmas. Its README says no proof has been checked by the Rattle compiler yet, and logs an attempt to bootstrap the compiler on free CI runners.
+
+### Programs in Rattle
+
+- [evenstep](https://github.com/ngomes82/evenstep) - The start of a deterministic 2D physics engine: one step function with a contract, a replay test and a Dockerfile pinned to the upstream commit.
+- [ri-harness](https://github.com/dpraj007/ri-harness) - A rewrite of a coding-agent harness in Rattle. Early: its README says there is no binary yet and the compiler is being bootstrapped in CI.
+- [pocket-snake](https://github.com/Ticklect/pocket-snake) - Snake with its rules in `.rt` files in the Rust dialect. The playable build compiles them with rustc to WebAssembly; its README says the native Rattle build and the proof check are untested.
+
+### Related languages
+
+- [rattle-arm](https://github.com/NianJiuZst/rattle-arm) - An independent language "inspired by" Rattle, implemented in Rust with its own verifier, for ARM64 and x86-64. It is not upstream's compiler and does not use AnTT.
+
+## Discussion
+
+- [Hacker News: Anthropic's Rattle Language](https://news.ycombinator.com/item?id=50953345) - The main thread; one of the authors takes part in it.
+- [r/rust: Anthropic's Rattle Language](https://www.reddit.com/r/rust/comments/1yo3172/anthropics_rattle_language/)
+
+## Licence
+
+[CC0 1.0](LICENSE). The projects listed here have their own licences.
