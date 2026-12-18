@@ -112,7 +112,7 @@ These are the works named in the acknowledgments of [upstream's README](https://
 
 All unofficial. None of these is affiliated with Anthropic. The status is what each project's own pages showed when last checked.
 
-- [rattleup](https://github.com/mikamika06/rattleup) - Packaging scripts, an installer and a Docker image definition for a prebuilt compiler. **No release has been published**: the [releases page](https://github.com/mikamika06/rattleup/releases) is empty, so the installer has nothing to download yet.
+- [rattleup](https://github.com/mikamika06/rattleup) - Prebuilt binaries. **Released:** AnTT (`antt`, `antt-core`, its standard library and the primer) for macOS on Apple silicon and for x86-64 Linux, in the [`antt-3237c1496` release](https://github.com/mikamika06/rattleup/releases/tag/antt-3237c1496), built from upstream's sources without changes. **Not released:** the Rattle compiler itself; the repository has the packaging scripts, installer and Docker image definition for it, and no archive yet.
 - [rattle-playground](https://github.com/mikamika06/rattle-playground) - A browser playground. **In development**: the repository has a short README and no public instance.
 - [rattle-bench](https://github.com/CS21B043/rattle-bench) - Planned benchmarks against C, Rust, Java and Python. Contains a script that pins the upstream commit and runs the bootstrap; its README says no results have been published.
 
