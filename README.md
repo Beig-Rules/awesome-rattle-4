@@ -121,6 +121,7 @@ All unofficial. None of these is affiliated with Anthropic. The status is what e
 - [rattle-bench](https://github.com/CS21B043/rattle-bench) - Planned benchmarks against C, Rust, Java and Python. Contains a script that pins the upstream commit and runs the bootstrap; its README says no results have been published.
 
 - [rattle-assure](https://github.com/EuanSmith2/rattle-assure) - A static auditor in Python that lists what a Rattle project assumes (`proved = False` targets, `unproved` modules, axioms, foreign contracts) and flags clause patterns from upstream's "Contracts that mislead" list; `--base REF` reports contracts weakened since a git ref. It reads build files and source only and does not run AnTT; its tests use fixtures from upstream at `3237c14`.
+- [rattle-audit](https://github.com/dhruvildarji/rattle-audit) - Two Python tools for reviewing contracts. `rattle-audit` lists the contracts and definitions that a person has to read, flags some that may say less than they seem to, and compares two versions; it only reads text and proves nothing. `rattle-mutate` breaks function bodies and lists the changes that still pass the prover's trial; it needs Bazel and a built compiler.
 Upstream itself ships [editor grammars for AnTT](https://github.com/anthropics/rattle/tree/main/antt/editors) and a language server (`antt lsp`).
 
 ## Community projects
